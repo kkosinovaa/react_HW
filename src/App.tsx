@@ -1,12 +1,12 @@
 import './App.css'
-import MyComponents from "./components/MyComponents.tsx";
-function App() {
+import CoursesComponent from "./components/courses-component/CoursesComponent.tsx";
 
-  return (
-    <>
-      <MyComponents text={'hgvuhvug'}/>
-    </>
-  )
+function App() {
+    return (
+        <div className="App">
+            <CoursesComponent />
+        </div>
+    )
 }
 
 export default App
