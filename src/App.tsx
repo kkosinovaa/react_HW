@@ -1,10 +1,10 @@
 import './App.css'
-import {FamilyComponent} from "./components/FamilyComponent/FamilyComponent.tsx";
+import CoursesComponent from "./components/courses-component/CoursesComponent.tsx";
 
 function App() {
     return (
         <div className="App">
-            <FamilyComponent />
+            <CoursesComponent />
         </div>
     )
 }
