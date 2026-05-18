@@ -1,12 +1,12 @@
 import './App.css'
-import "./components/todo-component/Todo.css"
-import "./components/todos-component/todos.css"
+import "./components/comment-component/Comment.css"
+import "./components/comments-component/Comments.css"
 import './service/api.ts'
-import {TodosComponent} from "./components/todos-component/Todos.tsx";
+import {CommentsComponent} from "./components/comments-component/Comments.tsx";
 function App() {
     return (
         <>
-            <TodosComponent/>
+            <CommentsComponent/>
         </>
     )
 }

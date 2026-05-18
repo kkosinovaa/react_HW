@@ -1,4 +1,7 @@
-.todos-component{
+body{
+    background-color: #171515;
+}
+.comments-block{
     display: grid;
     grid-template-columns: repeat(2, 2fr);
     align-items: center;

@@ -1,10 +1,9 @@
-import type {TodoModel} from "../models/TodoModel.ts";
+import type {CommentsModel} from "../models/CommentsModel.ts";
 
-const endpointTodos = import.meta.env.VITE_API_BASE_URL + '/posts';
+const endpointComments = import.meta.env.VITE_API_BASE_URL + '/comments';
 
-const loadTodos = async (): Promise<TodoModel[]> => {
-
-    return await fetch(endpointTodos)
-        .then(value => value.json())
+const loadComments = async (): Promise<CommentsModel[]> => {
+    return await fetch(endpointComments)
+        .then(response => response.json())
 }
-export {loadTodos}
+export { loadComments };
