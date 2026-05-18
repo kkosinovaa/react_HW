@@ -1,12 +1,12 @@
 import './App.css'
-import MyComponents from "./components/MyComponents.tsx";
+import './service/api.ts'
+import {TodosComponent} from "./components/todos-component/Todos.tsx";
 function App() {
-
-  return (
-    <>
-      <MyComponents text={'hgvuhvug'}/>
-    </>
-  )
+    return (
+        <>
+            <TodosComponent/>
+        </>
+    )
 }
 
 export default App

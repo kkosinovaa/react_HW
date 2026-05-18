@@ -40,3 +40,8 @@
 .read-the-docs {
   color: #888;
 }
+
+button{
+  background-color: rgb(12, 12, 12);
+  color: white;
+}
