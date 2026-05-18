@@ -10,7 +10,7 @@ export const TodosComponent = () => {
     }, []);
 
     return (
-        <div>
+        <div className="todos-component">
             {todos.map(todo => <Todo todo={todo} key={todo.id}/>)
             }        </div>
     )

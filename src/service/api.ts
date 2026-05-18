@@ -1,6 +1,6 @@
 import type {TodoModel} from "../models/TodoModel.ts";
 
-const endpointTodos = import.meta.env.VITE_API_BASE_URL + '/todos';
+const endpointTodos = import.meta.env.VITE_API_BASE_URL + '/posts';
 
 const loadTodos = async (): Promise<TodoModel[]> => {
 
