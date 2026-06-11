@@ -1,9 +1,11 @@
-import type {CommentsModel} from "../models/CommentsModel.ts";
+import type {PostModel} from "../models/PostModel.ts";
+import type {PostResponseDummyjson} from "../models/PostResponseDummyjson.ts";
 
-const endpointComments = import.meta.env.VITE_API_BASE_URL + '/comments';
+const endpointPosts = import.meta.env.VITE_API_BASE_URL + '/post';
 
-const loadComments = async (): Promise<CommentsModel[]> => {
-    return await fetch(endpointComments)
+const loadPosts = async (): Promise<PostModel[]> => {
+    const response:PostResponseDummyjson = await fetch(endpointPosts)
         .then(response => response.json())
+    return response.posts;
 }
-export { loadComments };
+export { loadPosts };

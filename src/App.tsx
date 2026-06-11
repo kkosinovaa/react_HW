@@ -2,11 +2,11 @@ import './App.css'
 import "./components/comment-component/Comment.css"
 import "./components/comments-component/Comments.css"
 import './service/api.ts'
-import {CommentsComponent} from "./components/comments-component/Comments.tsx";
+import {PostsComponent} from "./components/comments-component/Posts.tsx";
 function App() {
     return (
         <>
-            <CommentsComponent/>
+            <PostsComponent/>
         </>
     )
 }

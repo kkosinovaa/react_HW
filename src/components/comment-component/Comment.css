@@ -1,4 +1,4 @@
-.comment{
+.post{
     margin: 10px;
     border:  1px solid #616100;
     border-radius: 10px;
@@ -6,6 +6,6 @@
     width: 500px;
     color: #ffffff;
 }
-.comment p{
+.post p{
     color: #ff0202;
 }
