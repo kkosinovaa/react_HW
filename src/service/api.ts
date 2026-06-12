@@ -1,11 +1,12 @@
-import type {PostModel} from "../models/PostModel.ts";
-import type {PostResponseDummyjson} from "../models/PostResponseDummyjson.ts";
+import type { ProductModel } from "../models/ProductModel";
+import type { ProductResponseDummyjson } from "../models/ProductResponseDummyjson";
 
-const endpointPosts = import.meta.env.VITE_API_BASE_URL + '/post';
+const endpointProducts =
+    import.meta.env.VITE_API_BASE_URL + "/products";
 
-const loadPosts = async (): Promise<PostModel[]> => {
-    const response:PostResponseDummyjson = await fetch(endpointPosts)
-        .then(response => response.json())
-    return response.posts;
-}
-export { loadPosts };
+export const loadProducts = async (): Promise<ProductModel[]> => {
+    const response: ProductResponseDummyjson =
+        await fetch(endpointProducts).then(res => res.json());
+
+    return response.products;
+};

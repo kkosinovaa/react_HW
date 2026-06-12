@@ -1,20 +1,23 @@
-import type {PostModel} from "../../models/PostModel.ts";
-import {useState, useEffect} from "react";
-import {loadPosts} from "../../service/api.ts";
-import {Post} from "../comment-component/Post.tsx";
+import type { ProductModel } from "../../models/ProductModel.ts";
+import { useState, useEffect } from "react";
+import { loadProducts } from "../../service/api.ts";
+import { ProductCard } from "../comment-component/ProductCard.tsx";
 
-export const PostsComponent = () => {
-    const [posts, setPosts] = useState<PostModel[]>([]);
+export const ProductsComponent = () => {
+    const [products, setProducts] = useState<ProductModel[]>([]);
 
     useEffect(() => {
-        loadPosts().then(response => setPosts(response));
-    },[]);
+        loadProducts().then(setProducts);
+    }, []);
 
     return (
-        <div className='post-block'>
-            {
-                posts.map((post) => <Post key={post.id} post={post} />)
-            }
+        <div className="products-block">
+            {products.map(product => (
+                <ProductCard
+                    key={product.id}
+                    product={product}
+                />
+            ))}
         </div>
-    )
-}
+    );
+};

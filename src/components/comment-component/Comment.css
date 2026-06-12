@@ -1,4 +1,4 @@
-.post{
+.product-card{
     margin: 10px;
     border:  1px solid #616100;
     border-radius: 10px;
@@ -6,6 +6,6 @@
     width: 500px;
     color: #ffffff;
 }
-.post p{
+.product-card p{
     color: #ff0202;
 }
