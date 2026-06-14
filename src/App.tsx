@@ -1,12 +1,15 @@
 import './App.css'
-import "./components/comment-component/Comment.css"
-import "./components/comments-component/Comments.css"
-import './service/api.ts'
-import {ProductsComponent} from "./components/comments-component/Posts.tsx";
+
+import {Menu} from './components/Menu.tsx'
+import {Outlet} from "react-router-dom";
 function App() {
     return (
         <>
-            <ProductsComponent/>
+            <Menu/>
+
+            this is app
+
+            <Outlet/>
         </>
     )
 }
