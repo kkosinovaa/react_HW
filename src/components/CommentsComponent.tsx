@@ -1,0 +1,1 @@
+export const CommentsComponent = () => <div>CommentsComponent</div>

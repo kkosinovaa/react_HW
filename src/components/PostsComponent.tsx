@@ -1,0 +1,1 @@
+export const PostsComponent = () => <div>PostsComponent</div>
