@@ -1,18 +1,22 @@
-import {createRoot} from 'react-dom/client'
-import './index.css'
-import {BrowserRouter, Route, Routes} from "react-router-dom";
-import App from "./App.tsx";
-import {UsersPage} from "./pages/UsersPage.tsx";
-import {PostsPage} from "./pages/PostsPage.tsx";
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import App from './App';
+import UserCart from "./components/UserCart.tsx";
 
-
-createRoot(document.getElementById('root')!).render(
-    <BrowserRouter>
-        <Routes>
-                <Route path={'/'} element={<App/>}>
-                    <Route path={'users'} element={<UsersPage/>}/>
-                    <Route path={'posts'} element={<PostsPage/>}/>
+ReactDOM.createRoot(document.getElementById('root')!).render(
+    <React.StrictMode>
+        <BrowserRouter>
+            <Routes>
+                <Route path="/" element={<Navigate to="/users" replace />} />
+                <Route path="/users" element={<App />}>
+                    <Route
+                        index
+                        element={<div style={{ flex: 2, paddingLeft: '20px' }}>Оберіть користувача зліва щоб побачити його корзину.</div>}
+                    />
+                    <Route path=":userId" element={<UserCart />} />
                 </Route>
-        </Routes>
-    </BrowserRouter>
+            </Routes>
+        </BrowserRouter>
+    </React.StrictMode>
 );

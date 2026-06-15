@@ -1,15 +1,20 @@
-import './App.css'
-import {Outlet} from "react-router-dom";
-import {Menu} from "./components/Menu.tsx";
+import React from 'react';
+import { Outlet } from 'react-router-dom';
+import UserList from "./components/UsersList.tsx";
 
-function App() {
+const App: React.FC = () => {
     return (
-        <>
-            <Menu/>
-            this is app
-            <Outlet/>
-        </>
-    )
-}
+        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px', fontFamily: 'sans-serif' }}>
+            <h1 style={{ textAlign: 'center', borderBottom: '2px solid #333', paddingBottom: '10px' }}>
+                Дашборд Користувачів
+            </h1>
 
-export default App
+            <div style={{ display: 'flex', marginTop: '20px' }}>
+                <UserList />
+                <Outlet />
+            </div>
+        </div>
+    );
+};
+
+export default App;
