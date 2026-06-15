@@ -4,10 +4,13 @@ import {BrowserRouter, Route, Routes} from "react-router-dom";
 import {UserComponent} from "./components/UserComponent.tsx";
 import {PostsComponent} from "./components/PostsComponent.tsx";
 import {CommentsComponent} from "./components/CommentsComponent.tsx";
-import {MessagesComponent} from "./components/MessagesComponent.tsx";
 import App from "./App.tsx";
-import {JSONplaceholderComponent} from "./components/JSONplaceholderComponent.tsx";
-import {DummyJSONComponent} from "./components/DummyJSONComponent.tsx";
+import {JSONPlaceholderUsers} from "./API-Components/JSONPlaceholderUsers.tsx";
+import {JSONPlaceholderPosts} from "./API-Components/JSONPlaceholderPosts.tsx";
+import {JSONPlaceholderComments} from "./API-Components/JSONPlaceholderComments.tsx";
+import {DummyJsonUsers} from "./API-Components/DummyJSONUsers.tsx";
+import {DummyJsonPosts} from "./API-Components/DummyJsonPosts.tsx";
+import {DummyJsonComments} from "./API-Components/DummyJsonComments.tsx";
 
 
 createRoot(document.getElementById('root')!).render(
@@ -17,32 +20,33 @@ createRoot(document.getElementById('root')!).render(
                 <Route path="users" element={<UserComponent />}>
                     <Route
                         path="jsonplaceholder"
-                        element={<JSONplaceholderComponent />}
+                        element={<JSONPlaceholderUsers />}
                     />
                     <Route
                         path="dummyjson"
-                        element={<DummyJSONComponent />}
+                        element={<DummyJsonUsers />}
                     />
                 </Route>
 
                 <Route path="posts" element={<PostsComponent />}>
                     <Route
                         path="jsonplaceholder"
-                        element={<JSONplaceholderComponent />}
+                        element={<JSONPlaceholderPosts />}
                     />
-                </Route>
-
-                <Route path="messages" element={<MessagesComponent />}>
                     <Route
                         path="dummyjson"
-                        element={<DummyJSONComponent />}
+                        element={<DummyJsonPosts/>}
                     />
                 </Route>
 
                 <Route path="comments" element={<CommentsComponent />}>
                     <Route
                         path="jsonplaceholder"
-                        element={<JSONplaceholderComponent />}
+                        element={<JSONPlaceholderComments/>}
+                    />
+                    <Route
+                        path="dummyjson"
+                        element={<DummyJsonComments />}
                     />
                 </Route>
             </Route>

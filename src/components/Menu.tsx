@@ -29,14 +29,8 @@ export const Menu = () => {
                                 JSONPlaceholder
                             </Link>
                         </li>
-                    </ul>
-                </li>
-
-                <li>
-                    Messages
-                    <ul>
                         <li>
-                            <Link to="/messages/dummyjson">
+                            <Link to="/posts/dummyjson">
                                 DummyJSON
                             </Link>
                         </li>
@@ -49,6 +43,11 @@ export const Menu = () => {
                         <li>
                             <Link to="/comments/jsonplaceholder">
                                 JSONPlaceholder
+                            </Link>
+                        </li>
+                        <li>
+                            <Link to="/comments/dummyjson">
+                                DummyJSON
                             </Link>
                         </li>
                     </ul>

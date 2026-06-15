@@ -1,1 +1,0 @@
-export const JSONplaceholderComponent = () => <div>JSONplaceholderComponent</div>

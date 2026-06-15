@@ -1,1 +1,0 @@
-export const DummyJSONComponent = () => <div>Dummy JSON Component</div>

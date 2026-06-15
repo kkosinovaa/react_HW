@@ -2,7 +2,7 @@
 // import App from "../App.tsx";
 // import {UserComponent} from "../components/UserComponent.tsx";
 // import {PostsComponent} from "../components/PostsComponent.tsx";
-// import {CommentsComponent} from "../components/CommentsComponent.tsx";
+// import {CommentsComponent} from "../components/DummyJsonComments.tsx";
 // import {MessagesComponent} from "../components/MessagesComponent.tsx";
 // //
 // export const routes = createBrowserRouter([
