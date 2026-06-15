@@ -1,18 +1,16 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import App from './App';
-import UserCart from "./components/UserCart.tsx";
+import {createBrowserRouter, RouterProvider} from "react-router-dom";
+import App from "./App.tsx";
+import {UsersPage} from "./pages/UsersPage.tsx";
+import {createRoot} from "react-dom/client";
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-    <React.StrictMode>
-        <BrowserRouter>
-            <Routes>
-                <Route path="/" element={<App/>} />
-                <Route path="/users" element={<UserCart/>}>
-                    <Route path=":userId" element={<UserCart />} />
-                </Route>
-            </Routes>
-        </BrowserRouter>
-    </React.StrictMode>
+export const routes = createBrowserRouter([
+    {
+        path: "/", element: <App/>, children: [
+            {path: 'users', element: <UsersPage/>}
+        ]
+    }
+])
+
+createRoot(document.getElementById("root")!).render(
+    <RouterProvider router={routes} />
 );
