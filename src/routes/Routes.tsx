@@ -3,7 +3,7 @@
 // import {UserComponent} from "../components/UserComponent.tsx";
 // import {PostsComponent} from "../components/PostsComponent.tsx";
 // import {CommentsComponent} from "../components/CommentsComponent.tsx";
-// import {ProductsComponent} from "../components/ProductsComponent.tsx";
+// import {MessagesComponent} from "../components/MessagesComponent.tsx";
 // //
 // export const routes = createBrowserRouter([
 //     {
@@ -11,7 +11,7 @@
 //             {path:'users', element: <UserComponent/>},
 //             {path:'posts', element: <PostsComponent/>},
 //             {path:'comments', element: <CommentsComponent/>},
-//             {path:'products', element: <ProductsComponent/>},
+//             {path:'products', element: <MessagesComponent/>},
 //
 //         ]
 //     }

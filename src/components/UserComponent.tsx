@@ -1,1 +1,10 @@
-export const UserComponent = () => <div>UserComponent</div>
+import {Outlet} from "react-router-dom";
+
+export const UserComponent = () => {
+    return(
+        <>
+            <div>UserComponent</div>
+            <Outlet/>
+        </>
+    )
+}
