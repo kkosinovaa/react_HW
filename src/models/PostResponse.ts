@@ -1,7 +1,6 @@
-import {PostModel} from "./PostModel";
+import type { PostModel } from "./PostModel";
 
-
-export interface PostResponseDummyJson {
+export interface PostResponse {
     posts: PostModel[];
     total: number;
     skip: number;

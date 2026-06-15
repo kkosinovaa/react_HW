@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
-import type { UserModel } from "../../models/UserModel.ts";
-import { loadUsers } from "../../service/api.ts";
+import type { UserModel } from "../models/UserModel";
 
-export const DummyJsonUsers = () => {
+export const UsersPage = () => {
     const [users, setUsers] = useState<UserModel[]>([]);
 
     useEffect(() => {
-        loadUsers().then(setUsers);
+        fetch("https://dummyjson.com/users")
+            .then(res => res.json())
+            .then(data => setUsers(data.users));
     }, []);
 
     return (
@@ -16,7 +17,6 @@ export const DummyJsonUsers = () => {
                     <h3>
                         {user.firstName} {user.lastName}
                     </h3>
-
                     <p>{user.email}</p>
                 </div>
             ))}
