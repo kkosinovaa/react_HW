@@ -1,15 +1,6 @@
-import {createBrowserRouter, RouterProvider} from "react-router-dom";
-import App from "./App.tsx";
-import {UsersPage} from "./pages/UsersPage.tsx";
+import {RouterProvider} from "react-router-dom";
 import {createRoot} from "react-dom/client";
-
-export const routes = createBrowserRouter([
-    {
-        path: "/", element: <App/>, children: [
-            {path: 'users', element: <UsersPage/>}
-        ]
-    }
-])
+import {routes} from "./router/router.tsx";
 
 createRoot(document.getElementById("root")!).render(
     <RouterProvider router={routes} />
