@@ -1,27 +1,32 @@
-import {UserComponent} from "./UserComponent.tsx";
-import {useEffect, useState} from "react"; // Дістаємо хуки
+import {UserComponent} from "./UserComponent.tsx"; // Підключаємо дочірній компонент
+import {useCallback, useEffect, useState} from "react"; // Дістаємо хуки (додався useCallback для пам'яті функцій)
 
 export const UsersComponent = () => {
 
-    console.log("users"); // Фіксуємо в консолі кожен рендер цього компонента
-    const [users, setUsers] = useState([]) // Створюємо стан users і setUsers
+    console.log("users"); // Фіксуємо в консолі кожен рендер
+    const [users, setUsers] = useState([]) // Створюємо стан для масиву юзерів
 
-    useEffect(() => { // Хук для виконання сайдефектів
-        fetch("https://jsonplaceholder.typicode.com/users")
-            .then(value => value.json()) // Конвертуємо відповідь сервера у JavaScript-об'єкт (JSON)
-            .then(value =>{ // Отримуємо готовий масив юзерів
-                setUsers(value) // Записуємо юзерів у стан
+    const foo = useCallback(() => { // Кешуємо функцію тобто React не буде перестворювати її при кожному рендері
+        console.log("test"); // Логіка нашої функції
+    },[]) // Порожній масив означає що створи цю функцію тілки один раз на старті
+
+    useEffect(() => { // Хук для запиту на сервер
+        fetch("https://jsonplaceholder.typicode.com/users") // Запитуємо юзерів
+            .then(value => value.json()) // Конвертуємо відповідь у JSON
+            .then(value =>{ // Отримуємо масив даних
+                setUsers(value) // Зберігаємо дані в стан
             })
 
-        return () => { // Функція очищення, спрацьовує при видаленні компонента з екрану
-            console.log("unsubscribed"); // Сигналізуємо, що компонент "розмонтовано"
+        return () => { // Функція очищення
+            console.log("unsubscribed"); // Пишемо лог про видалення
         }
-    },[]) // Запустити цей код лише один раз при появі компонента
+    },[]) // Робимо запит тільки при першій появі компонента
 
     return (
         <div>
             UsersComponent
-            <UserComponent/> {/* Рендеримо дочірній компонент */}
+
+            <UserComponent foo={foo}/>
         </div>
     );
 };
