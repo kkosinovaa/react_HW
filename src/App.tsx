@@ -1,12 +1,9 @@
-import {UsersComponent} from "./components/UsersComponent.tsx";
-
+import type {IPost} from "./IPost.ts";
+import {useFetch} from "./hooks/useFetch.tsx";
 
 function App(){
     return (
-        console.log("App"),
-        <div>
-            <UsersComponent/>
-        </div>
+        useFetch<IPost>("https://jsonplaceholder.typicode.com/posts")
     );
 }
 
